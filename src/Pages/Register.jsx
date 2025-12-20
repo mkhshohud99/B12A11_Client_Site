@@ -21,12 +21,13 @@ const Register = () => {
         const pass = e.target.password.value;
         const name = e.target.name.value;
         const location = e.target.location.value;
+        const role = e.target.role.value;
         const photoUrl = e.target.photoUrl;
         const file = photoUrl.files[0];
 
         const image_hosting_key = import.meta.env.VITE_IMAGE_HOSTING_KEY
         const image_hosting_api = `https://api.imgbb.com/1/upload?key=${image_hosting_key}`
-        
+
 
 
 
@@ -49,14 +50,14 @@ const Register = () => {
         })
 
         const imgURL = res.data.data.display_url
- const formData = {
+        const formData = {
             name,
             email,
             bloodGroup,
             location,
             imgURL,
             IsActive: 'active',
-            role: 'donor',
+            role,
         }
 
         if (res.data.success == true) {
@@ -66,11 +67,11 @@ const Register = () => {
                         displayName: name, photoURL: imgURL
                     }).then(() => {
                         setUser(userCredential)
-                        
+
                     }).catch((err) => {
                         console.log(err)
                     });
-                    
+
 
                     axios.post(`http://localhost:5000/users`, formData)
                         .then(res => {
@@ -79,12 +80,12 @@ const Register = () => {
 
                     setTimeout(() => {
                         toast.success("Registration Successful", {
-                        position: "top-center",
-                        duration: 5000,
-                        style: { width: '250px', height: '70px' },
-                    });
+                            position: "top-center",
+                            duration: 5000,
+                            style: { width: '250px', height: '70px' },
+                        });
                         navigate('/')
-                        
+
                     }, 1600);
                 })
                 .catch((err) => {
@@ -93,9 +94,9 @@ const Register = () => {
         }
 
     }
-    
 
-       
+
+
 
     const googleSignin = () => {
         handleGoogleSignin()
@@ -141,7 +142,12 @@ const Register = () => {
                                     <option value="O-">O-</option>
                                 </select>
                             </div>
-                             <label className="label">Location</label>
+                            <select defaultValue="Pick your role" className="select" name='role' required>
+                                <option disabled={true}>Pick a role</option>
+                                <option>Donor</option>
+                                <option>Patient</option>
+                            </select>
+                            <label className="label">Location</label>
                             <input name='location' type="text" className="input" placeholder="Your Location" />
                             <label className="label">Password</label>
                             <input name='password' type="password" className="input" placeholder="Password" />

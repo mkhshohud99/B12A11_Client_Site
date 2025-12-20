@@ -6,19 +6,22 @@ import 'react-tooltip/dist/react-tooltip.css'
 import { Tooltip } from "react-tooltip";
 import { AuthContext } from "../provider/AuthProvider";
 import { Link, NavLink, useNavigate } from "react-router";
+import auth from "../firebase/firebase.config";
+import { signOut } from "firebase/auth";
 
 const Navbar = () => {
   const [hamburger, setHamburger] = useState(false);
-  const { user, logout, setLoading } = useContext(AuthContext);
+  const { user, setLoading } = useContext(AuthContext);
   const [theme, setTheme] = useState(localStorage.getItem('theme') ? localStorage.getItem('theme') : 'light')
   const [color, setColor] = useState('#00224D')
   const navigate = useNavigate()
-  const signOut = () => {
-    logout()
-      .then(() => {
+
+  const handleSignOut = () =>{
+    signOut(auth)
+     .then(() => {
         toast.success('logout successful')
         setLoading(false)
-        navigate('/login')
+        navigate('/')
         
       })
   }
@@ -48,6 +51,7 @@ const Navbar = () => {
 
   const handleHamburger = () => {
     setHamburger(!hamburger);
+
   };
 
   const links = (
@@ -132,7 +136,7 @@ const Navbar = () => {
                     <li><Link to = '/dashboard'>Dashboard</Link></li>
                     <li>
                       <Link className="md:flex"
-                        onClick={() => signOut()}>
+                        onClick={() => handleSignOut()}>
                         <button type="button" className="text-white bg-[#FF6D60] hover:bg-[#ff988f] focus:ring-4 focus:outline-none font-medium rounded-lg text-sm px-4 py-2 text-center">Logout</button>
                       </Link></li>
 

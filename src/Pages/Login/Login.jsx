@@ -24,7 +24,7 @@ const Login = () => {
             .then((userCredential) => {
                 const user = userCredential.user;
                 setUser(user);
-                navigate(location.state)
+                navigate(location.state || '/')
             })
             .catch((err) => {
                 console.log(err)
@@ -36,7 +36,7 @@ const Login = () => {
         .then((result) => {
                 const user = result.user;
                 setUser(user);
-                navigate(location.state)
+                navigate(location.state || '/')
             })
             .catch((err) => {
                 console.log(err)
