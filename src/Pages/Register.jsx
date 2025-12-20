@@ -25,6 +25,8 @@ const Register = () => {
         const photoUrl = e.target.photoUrl;
         const file = photoUrl.files[0];
 
+        
+
         const image_hosting_key = import.meta.env.VITE_IMAGE_HOSTING_KEY
         const image_hosting_api = `https://api.imgbb.com/1/upload?key=${image_hosting_key}`
 
@@ -144,8 +146,8 @@ const Register = () => {
                             </div>
                             <select defaultValue="Pick your role" className="select" name='role' required>
                                 <option disabled={true}>Pick a role</option>
-                                <option>Donor</option>
-                                <option>Patient</option>
+                                <option value='Donor'>Donor</option>
+                                <option value='Patient'>Patient</option>
                             </select>
                             <label className="label">Location</label>
                             <input name='location' type="text" className="input" placeholder="Your Location" />
