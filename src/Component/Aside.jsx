@@ -6,7 +6,7 @@ import { GiHamburgerMenu } from 'react-icons/gi';
 import { IoCloseSharp } from 'react-icons/io5';
 import { FaHome, FaRegUserCircle, FaUsers } from 'react-icons/fa';
 import { BiDonateHeart } from 'react-icons/bi';
-import { MdDashboard } from 'react-icons/md';
+import { MdDashboard, MdOutlineCreateNewFolder } from 'react-icons/md';
 import { IoIosLogOut } from 'react-icons/io';
 
 const Aside = () => {
@@ -72,29 +72,16 @@ const Aside = () => {
                                 <span className="ms-3">profile</span>
                             </NavLink>
                         </li>
-                        {user?.role === 'donor' &&
-                            <li>
-                                <NavLink style={({ isActive }) => ({
-                                    color: "#FF204E",
-                                    background: isActive ? '#374151' : ''
-                                })} to='/dashboard/create-donation-request' className="flex items-center p-2 rounded-lg  hover:bg-gray-700 group">
-                                    <p className='text-2xl'><span className='text-gray-400 group-hover:text-white' ><MdOutlineCreateNewFolder /></span></p>
-                                    <span className="ms-3">Create Donation Request</span>
-                                </NavLink>
-                            </li>
-                        }
-                        {user?.role === 'donor' &&
-                            <li>
-                                <NavLink style={({ isActive }) => ({
-                                    color: "#FF204E",
-                                    background: isActive ? '#374151' : ''
-                                })} to='/dashboard/my-donation-requests' className="flex items-center p-2 rounded-lg  hover:bg-gray-700 group">
-                                    <p className='text-2xl'><span className='text-gray-400 group-hover:text-white' ><BiDonateHeart /></span></p>
-                                    <span className="ms-3">My Donation Requests</span>
-                                </NavLink>
-                            </li>
-                        }
-                        {(user?.role === 'admin') &&
+                        <li>
+                            <NavLink style={({ isActive }) => ({
+                                color: "#FF204E",
+                                background: isActive ? '#374151' : ''
+                            })} to='/dashboard/add-request' className="flex items-center p-2 rounded-lg  hover:bg-gray-700 group">
+                                <p className='text-2xl'><span className='text-gray-400 group-hover:text-white' ><MdOutlineCreateNewFolder /></span></p>
+                                <span className="ms-3">Add Donation Request</span>
+                            </NavLink>
+                        </li>
+                        {(user?.role === 'Donor') &&
                             (<li>
                                 <NavLink style={({ isActive }) => ({
                                     color: "#FF204E",
@@ -105,7 +92,7 @@ const Aside = () => {
                                 </NavLink>
                             </li>)
                         }
-                        {(user?.role === 'admin' || user?.role === 'volunteer') && (
+                        {(user?.role === 'Patient' || user?.role === 'Donor') && (
                             <li>
                                 <NavLink style={({ isActive }) => ({
                                     color: "#FF204E",
@@ -116,7 +103,7 @@ const Aside = () => {
                                 </NavLink>
                             </li>
                         )}
-                        {(user?.role === 'admin' || user?.role === 'volunteer') && (
+                        {(user?.role === 'Donor' || user?.role === 'Patient') && (
                             <li>
                                 <NavLink style={({ isActive }) => ({
                                     color: "#FF204E",

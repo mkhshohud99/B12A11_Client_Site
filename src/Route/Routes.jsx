@@ -4,8 +4,9 @@ import Home from "../Pages/Home/Home";
 import Login from "../Pages/Login";
 import Register from "../Pages/Register";
 import Dashboard from "../Dashboard/Dashboard";
-import MainDeshboard from "../Pages/MainDashboard/MainDashboard";
 import MainDashboard from "../Pages/MainDashboard/MainDashboard";
+import Profile from "../Pages/Profile";
+import AddRequest from "../Pages/AddRequest";
 
 
 
@@ -37,7 +38,15 @@ const router = createBrowserRouter([
     children: [
         {
             path: '/dashboard',
-            Component: MainDashboard
+            element: <MainDashboard></MainDashboard>
+        },
+        {
+            path: '/dashboard/add-request',
+            Component: AddRequest
+        },
+        {
+            path: '/dashboard/profile',
+            Component: Profile
         }
 
     ]

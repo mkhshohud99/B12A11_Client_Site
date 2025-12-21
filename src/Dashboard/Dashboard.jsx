@@ -1,14 +1,14 @@
 import React from 'react';
-import { Outlet } from 'react-router';
 import Aside from '../Component/Aside';
+import { Outlet } from 'react-router-dom';
 
 const Dashboard = () => {
-    return (
-        <div>
-            <Aside></Aside>
-            <Outlet></Outlet>
-        </div>
-    );
+  return (
+    <div className="flex">
+      <Aside />
+      <div className='md:ml-[300px] ml-4'> <Outlet></Outlet></div>
+    </div>
+  );
 };
 
 export default Dashboard;
